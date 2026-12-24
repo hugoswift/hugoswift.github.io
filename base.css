@@ -1,0 +1,46 @@
+/* Shared by every site: font, inks, reset, media facade. Nothing about layout. */
+@font-face {
+  font-family: "Inter Tight";
+  src: url("inter-tight.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --c: #00aeef;
+  --m: #ec008c;
+  --y: #fff200;
+  --k: #111111;
+  --paper: #ffffff;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--k);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Photo rows and music players (markup: gallery.mjs, behaviour: media.js) */
+.gallery { display: flex; flex-wrap: wrap; gap: 6px; --h: clamp(110px, 17vw, 250px); }
+.gallery li { flex: var(--r) 1 calc(var(--r) * var(--h)); }
+.gallery::after { content: ""; flex: 1000 1 0; }  /* stops the last row stretching */
+.gallery a, .gallery img { display: block; width: 100%; height: 100%; }
+.gallery a { cursor: zoom-in; }
+.gallery img { object-fit: cover; aspect-ratio: var(--r); background: rgb(0 0 0 / 0.12); }
+.gallery a:focus-visible { outline: 4px solid currentColor; outline-offset: 2px; position: relative; z-index: 1; }
+.player { width: 100%; height: 400px; background: #f2f2f2; }
+.player iframe { width: 100%; height: 100%; border: 0; }
+.pswp { --pswp-bg: #000; }
