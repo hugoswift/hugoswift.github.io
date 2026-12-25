@@ -147,6 +147,7 @@
     open = next;
     arrange(open);
     if (open) media.open(foldOf(open));
+    try { if (open) window.goatcounter?.count({ path: `open-${foldOf(open).id}`, title: `Opened ${foldOf(open).getAttribute("aria-label")}`, event: true }); } catch {}   // never let blocked or half-loaded tracking break the page
     scrollTo({ top: scrollY + box(tokens[token]).top - (open ? 24 : was[token].top), behavior: "instant" });
     document.documentElement.style.setProperty("--bg", open ? `var(--${w.dataset.ink})` : "#fff");
     try { history.replaceState(null, "", open ? "#" + foldOf(w).id : location.pathname); } catch {}   // not allowed in some sandboxed previews
