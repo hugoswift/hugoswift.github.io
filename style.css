@@ -30,8 +30,9 @@ main.pinned { align-content: start; padding-top: var(--top); }  /* holds the tex
 .detail > * { min-width: 0; }
 .lead { font-size: clamp(1.25rem, 2vw, 2rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; max-width: 24em; }
 .links { margin-top: 1.5em; display: flex; flex-wrap: wrap; align-items: center; gap: 1em 1.5em; font-weight: 600; }
-.play { background: var(--k); color: #fff; min-height: 50px; padding: 0 1.4em; }
-.play:hover { background: #fff; color: var(--k); }
+.play, .go { background: var(--k); color: #fff; min-height: 50px; padding: 0 1.4em; }
+.go { display: inline-flex; align-items: center; text-decoration: none; }
+.play:hover, .go:hover { background: #fff; color: var(--k); }
 .detail:has(.gallery) .text { order: -1; }
 .media img { width: 100%; max-height: 60dvh; object-fit: cover; }
 .media iframe { width: 100%; border: 0; aspect-ratio: 16 / 9; background: #000; }

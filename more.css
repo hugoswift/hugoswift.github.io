@@ -1,0 +1,21 @@
+/* See more: a long project carries on inside the sentence, straight onto the project's colour */
+.more { --side: 6.25vw; --gap: clamp(20px, 3vw, 56px); padding-bottom: clamp(20px, 3vw, 48px); text-align: left; text-align-last: left; color: var(--k); font-size: 1rem; font-weight: 500; line-height: 1.42; letter-spacing: normal; }
+.more .study { font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem); }
+.more .study section { padding: clamp(56px, 7vw, 120px) 0 0; }
+.more .study section:first-child { padding-top: clamp(28px, 3vw, 56px); }
+.more .study section:last-child { padding-bottom: clamp(40px, 5vw, 80px); }
+.more .study h2 { font-size: var(--size); line-height: 1.12; }
+.ragged .more .study h2 { font-size: var(--phone-size); }
+.more .study .intro { margin-bottom: clamp(28px, 3.4vw, 60px); }
+.more.moving .study { overflow-y: clip; }
+/* Small and centred. Once open it stays near the bottom of the screen for the whole read, so See less is always in reach */
+.more > .go { position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2; display: flex; width: max-content; margin: 0 auto; gap: 0.6em; min-height: 34px; padding: 0 0.9em; font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; }
+.more > .go::before { content: ""; position: absolute; inset: -7px; }  /* a finger-sized target around the small button */
+.more > .go svg { transition: transform 0.4s var(--ease); }
+.more > .go[aria-expanded="true"] svg { transform: scaleY(-1); }
+
+/* The opening picture: the site on a computer, with a phone over its corner */
+.media.pair { position: relative; padding: 0 8% 7% 0; }
+.media.pair > img { max-height: none; }
+.pair .phone { position: absolute; right: 0; bottom: 0; width: 25%; border: clamp(3px, 0.35vw, 6px) solid var(--k); border-radius: clamp(12px, 1.5vw, 26px); overflow: hidden; background: var(--k); }
+.pair .phone img { max-height: none; border-radius: clamp(9px, 1.2vw, 20px); }
